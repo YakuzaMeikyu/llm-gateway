@@ -1,6 +1,6 @@
-# wechat-push-stack
+# llm-gateway
 
-wechat-push 的独立公开仓库：管理控制台前端（`web/`）、Rust LLM 流量网关（`gateway/`）、Node 用量计算后端（`usage-worker/`）与跨组件共享契约（`contracts/`）。三个组件放在同一个仓库中维护，不同功能版本通过分支开发。
+wechat-push 的独立公开仓库（仓库名 `llm-gateway`）：管理控制台前端（`web/`）、Rust LLM 流量网关（`gateway/`）、Node 用量计算后端（`usage-worker/`）与跨组件共享契约（`contracts/`）。三个组件放在同一个仓库中维护，不同功能版本通过分支开发。
 
 本仓库从私有仓库 `YakuzaMeikyu/wechat-push` 的 `48b7389` 基线抽取；外部 Hub（成员与绑定管理、MCP / 技能配置、LLM 控制面 API、内部接口）与成员 Agent、`git-sync` 不在本仓库范围。
 
