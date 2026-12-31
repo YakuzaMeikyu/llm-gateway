@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "utcOffsetMinutes": { "min": -720, "max": 840 },
+  "weekdays": { "minItems": 1, "maxItems": 7, "minValue": 0, "maxValue": 6 },
+  "windows": {
+    "minItems": 1,
+    "maxItems": 8,
+    "startMinMinutes": 0,
+    "startMaxMinutes": 1439,
+    "endMinMinutes": 1,
+    "endMaxMinutes": 1440
+  },
+  "holidays": { "maxItems": 366 }
+}

@@ -1,0 +1,338 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/agents/:memberId/ensure"
+  },
+  {
+    "method": "POST",
+    "path": "/api/agents/:memberId/remove"
+  },
+  {
+    "method": "GET",
+    "path": "/api/agents/:memberId"
+  },
+  {
+    "method": "GET",
+    "path": "/api/agents/containers"
+  },
+  {
+    "method": "GET",
+    "path": "/api/agents/rollout"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/agents/rollout"
+  },
+  {
+    "method": "GET",
+    "path": "/api/agents"
+  },
+  {
+    "method": "POST",
+    "path": "/api/bind/accounts/:id/move"
+  },
+  {
+    "method": "POST",
+    "path": "/api/bind/sessions/:id/cancel"
+  },
+  {
+    "method": "GET",
+    "path": "/api/bind/sessions/:id/qr"
+  },
+  {
+    "method": "POST",
+    "path": "/api/bind/sessions/:id/refresh"
+  },
+  {
+    "method": "GET",
+    "path": "/api/bind/sessions/:id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/bind/sessions"
+  },
+  {
+    "method": "POST",
+    "path": "/api/bind/sessions"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/context-stats/config"
+  },
+  {
+    "method": "GET",
+    "path": "/api/context-stats/export"
+  },
+  {
+    "method": "POST",
+    "path": "/api/context-stats/scan"
+  },
+  {
+    "method": "GET",
+    "path": "/api/context-stats"
+  },
+  {
+    "method": "POST",
+    "path": "/api/directory/accounts/:id/attach"
+  },
+  {
+    "method": "POST",
+    "path": "/api/directory/accounts/:id/detach"
+  },
+  {
+    "method": "GET",
+    "path": "/api/directory/suggestions"
+  },
+  {
+    "method": "POST",
+    "path": "/api/directory/sync"
+  },
+  {
+    "method": "GET",
+    "path": "/api/llm/holidays/cn"
+  },
+  {
+    "method": "GET",
+    "path": "/api/llm/model"
+  },
+  {
+    "method": "GET",
+    "path": "/api/llm/pricing-presets"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/llm/providers/:id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/llm/providers/:id"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/llm/providers/:id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/llm/providers"
+  },
+  {
+    "method": "POST",
+    "path": "/api/llm/providers"
+  },
+  {
+    "method": "GET",
+    "path": "/api/llm/rollups"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/llm/targets/:id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/llm/targets/:id"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/llm/targets/:id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/llm/targets"
+  },
+  {
+    "method": "POST",
+    "path": "/api/llm/targets"
+  },
+  {
+    "method": "GET",
+    "path": "/api/llm/usage/stats"
+  },
+  {
+    "method": "GET",
+    "path": "/api/llm/usage"
+  },
+  {
+    "method": "POST",
+    "path": "/api/log-level"
+  },
+  {
+    "method": "POST",
+    "path": "/api/mcp/agent/delete"
+  },
+  {
+    "method": "GET",
+    "path": "/api/mcp/compare"
+  },
+  {
+    "method": "GET",
+    "path": "/api/mcp/effective"
+  },
+  {
+    "method": "POST",
+    "path": "/api/mcp/import"
+  },
+  {
+    "method": "POST",
+    "path": "/api/mcp/probe"
+  },
+  {
+    "method": "POST",
+    "path": "/api/mcp/servers/:id/probe"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/mcp/servers/:id"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/mcp/servers/:id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/mcp/servers"
+  },
+  {
+    "method": "POST",
+    "path": "/api/mcp/servers"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/members/:id/accounts/:accountId"
+  },
+  {
+    "method": "GET",
+    "path": "/api/members/:id/accounts"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/members/:id/accounts"
+  },
+  {
+    "method": "POST",
+    "path": "/api/members/:id/enabled"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/members/:id/skills/:skillId"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/members/:id/skills/:skillId"
+  },
+  {
+    "method": "GET",
+    "path": "/api/members/:id/skills"
+  },
+  {
+    "method": "POST",
+    "path": "/api/members/:id/skills"
+  },
+  {
+    "method": "GET",
+    "path": "/api/members/:id"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/members/:id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/members"
+  },
+  {
+    "method": "POST",
+    "path": "/api/members"
+  },
+  {
+    "method": "GET",
+    "path": "/api/overview"
+  },
+  {
+    "method": "GET",
+    "path": "/api/skills/:id/diff"
+  },
+  {
+    "method": "GET",
+    "path": "/api/skills/:id/rollout-events"
+  },
+  {
+    "method": "GET",
+    "path": "/api/skills/:id/rollout"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/skills/:id/rollout"
+  },
+  {
+    "method": "POST",
+    "path": "/api/skills/:id/versions/:versionId/activate"
+  },
+  {
+    "method": "GET",
+    "path": "/api/skills/:id/versions/:versionId"
+  },
+  {
+    "method": "GET",
+    "path": "/api/skills/:id/versions"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/skills/:id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/skills/:id"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/skills/:id"
+  },
+  {
+    "method": "POST",
+    "path": "/api/skills/import"
+  },
+  {
+    "method": "GET",
+    "path": "/api/skills"
+  },
+  {
+    "method": "POST",
+    "path": "/api/skills"
+  },
+  {
+    "method": "GET",
+    "path": "/api/version-info/overview"
+  },
+  {
+    "method": "POST",
+    "path": "/api/version-info/releases/:id/apply"
+  },
+  {
+    "method": "POST",
+    "path": "/api/version-info/releases"
+  },
+  {
+    "method": "POST",
+    "path": "/api/version-info/repos/:id/sync"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/version-info/repos/:id"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/version-info/repos/:id"
+  },
+  {
+    "method": "POST",
+    "path": "/api/version-info/repos"
+  },
+  {
+    "method": "POST",
+    "path": "/api/version-info/skills/import"
+  },
+  {
+    "method": "GET",
+    "path": "/healthz"
+  }
+]

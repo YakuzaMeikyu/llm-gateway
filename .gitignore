@@ -3,6 +3,7 @@ dist/
 target/
 .task/
 *.log
+*.tsbuildinfo
 .DS_Store
 .env
 state-machine-evidence/acceptance/**/*.png
