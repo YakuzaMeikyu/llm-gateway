@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "features": {
+    "stack": {
+      "description": "wechat-push 控制台与 LLM 网关栈：gateway、usage-worker、web 与共享契约的独立仓库",
+      "finishCondition": "在干净检出中仅使用仓库内文件与 npm 依赖即可完成共享契约生成物与向量校验、Web 与 usage-worker 测试及构建、Rust gateway 单测（含共享契约向量）与 PFK 禁止注释检查；最终 manifest 的 git_sha 等于当前提交且工作区干净。",
+      "checks": [
+        {
+          "name": "契约: 生成物一致性与共享向量",
+          "run": "npm run contracts:check",
+          "timeoutSeconds": 120
+        },
+        {
+          "name": "测试: Web 与 usage-worker",
+          "run": "npm test",
+          "timeoutSeconds": 300
+        },
+        {
+          "name": "构建: Web 与 usage-worker",
+          "run": "npm run build",
+          "timeoutSeconds": 300
+        },
+        {
+          "name": "测试: Rust gateway 与共享向量",
+          "run": "npm run test:gateway",
+          "timeoutSeconds": 900
+        },
+        {
+          "name": "lint: 禁止注释检查",
+          "run": "npm run lint",
+          "timeoutSeconds": 120
+        }
+      ],
+      "artifacts": [
+        "web/dist/index.html",
+        "usage-worker/dist/index.js"
+      ]
+    }
+  }
+}

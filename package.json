@@ -1,0 +1,23 @@
+{
+  "name": "wechat-push-stack",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26.8.2"
+  },
+  "scripts": {
+    "install:all": "node scripts/install-all.mjs",
+    "test": "node scripts/test-all.mjs",
+    "test:gateway": "node scripts/test-gateway.mjs",
+    "build": "node scripts/build-all.mjs",
+    "contracts:generate": "node scripts/generate-contracts.mjs",
+    "contracts:check": "node scripts/generate-contracts.mjs --check && node scripts/contract-check.mjs",
+    "verify": "pfk verify",
+    "lint": "pfk lint",
+    "state-machine": "pfk state-machine"
+  },
+  "devDependencies": {
+    "@yakuzaryo/project-framework-kit": "0.3.0"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "dsh": "0.3.0-rc.4",
+  "dshWechat": "0.18.0",
+  "dshLiveCompact": "1.3.0",
+  "agentImageTag": "0.3.0"
+}

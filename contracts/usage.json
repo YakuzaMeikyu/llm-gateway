@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "enums": {
+    "UsageStatus": {
+      "values": ["ok", "error", "cancelled"],
+      "rustVariants": ["Ok", "Error", "Cancelled"],
+      "rustDerives": ["Debug", "Clone", "Copy", "PartialEq", "Eq", "Serialize", "Deserialize"],
+      "rustRenameAll": "lowercase"
+    },
+    "PricePeriod": {
+      "values": ["peak", "off_peak"],
+      "rustVariants": ["Peak", "OffPeak"],
+      "rustDerives": ["Debug", "Clone", "Copy", "PartialEq", "Eq", "Serialize"],
+      "rustRenameAll": "snake_case"
+    },
+    "UsageBucket": {
+      "values": ["hour", "day"]
+    },
+    "UsageStatusFilter": {
+      "values": ["ok", "error", "cancelled"]
+    },
+    "UsagePricePeriodFilter": {
+      "values": ["peak", "off_peak"]
+    }
+  },
+  "event": {
+    "gatewayType": "UsageEvent",
+    "normalizedType": "NormalizedUsageEvent",
+    "fields": [
+      { "name": "eventId", "tsType": "string", "rustType": "String", "nullable": false, "required": true, "gateway": true, "validation": "id" },
+      { "name": "ts", "tsType": "number", "rustType": "u64", "nullable": false, "required": true, "gateway": true, "validation": "timestamp" },
+      { "name": "accountId", "tsType": "string", "rustType": "String", "nullable": true, "gateway": true, "validation": "string" },
+      { "name": "modelAlias", "tsType": "string", "rustType": "Option<String>", "nullable": true, "gateway": true, "validation": "string" },
+      { "name": "providerName", "tsType": "string", "rustType": "Option<String>", "nullable": true, "gateway": true, "validation": "string" },
+      { "name": "upstreamModel", "tsType": "string", "rustType": "Option<String>", "nullable": true, "gateway": true, "validation": "string" },
+      { "name": "targetId", "tsType": "number", "rustType": "Option<u64>", "nullable": true, "gateway": true, "validation": "integer" },
+      { "name": "routingBucket", "tsType": "number", "rustType": "Option<u64>", "nullable": true, "gateway": true, "validation": "integer" },
+      { "name": "status", "tsType": "UsageStatus", "rustType": "UsageStatus", "nullable": false, "required": true, "gateway": true, "validation": "status" },
+      { "name": "httpStatus", "tsType": "number", "rustType": "Option<u16>", "nullable": true, "gateway": true, "validation": "integer" },
+      { "name": "promptTokens", "tsType": "number", "rustType": "Option<u64>", "nullable": true, "gateway": true, "validation": "integer" },
+      { "name": "cacheCreationTokens", "tsType": "number", "rustType": "Option<u64>", "nullable": true, "gateway": true, "validation": "integer" },
+      { "name": "cacheReadTokens", "tsType": "number", "rustType": "Option<u64>", "nullable": true, "gateway": true, "validation": "integer" },
+      { "name": "completionTokens", "tsType": "number", "rustType": "Option<u64>", "nullable": true, "gateway": true, "validation": "integer" },
+      { "name": "totalTokens", "tsType": "number", "rustType": "Option<u64>", "nullable": true, "gateway": true, "validation": "integer" },
+      { "name": "inputPricePerM", "tsType": "number", "rustType": "Option<f64>", "nullable": true, "gateway": true, "validation": "price" },
+      { "name": "outputPricePerM", "tsType": "number", "rustType": "Option<f64>", "nullable": true, "gateway": true, "validation": "price" },
+      { "name": "cacheCreationPricePerM", "tsType": "number", "rustType": "Option<f64>", "nullable": true, "gateway": true, "validation": "price" },
+      { "name": "cacheReadPricePerM", "tsType": "number", "rustType": "Option<f64>", "nullable": true, "gateway": true, "validation": "price" },
+      { "name": "pricePeriod", "tsType": "PricePeriod", "rustType": "Option<PricePeriod>", "nullable": true, "gateway": true, "validation": "pricePeriod" },
+      { "name": "currency", "tsType": "string", "rustType": "Option<String>", "nullable": true, "gateway": true, "validation": "string" },
+      { "name": "priceVersion", "tsType": "string", "rustType": "Option<String>", "nullable": true, "gateway": true, "validation": "string" },
+      { "name": "durationMs", "tsType": "number", "rustType": "u64", "nullable": true, "gateway": true, "validation": "integer" },
+      { "name": "ttftMs", "tsType": "number", "rustType": "Option<u64>", "nullable": true, "gateway": true, "validation": "integer" },
+      { "name": "error", "tsType": "string", "rustType": "Option<String>", "nullable": true, "gateway": true, "validation": "string" },
+      { "name": "endpoint", "tsType": "string", "rustType": "String", "nullable": true, "gateway": true, "validation": "string" },
+      { "name": "stream", "tsType": "boolean", "rustType": "Option<bool>", "nullable": true, "gateway": true, "validation": "boolean" },
+      { "name": "costMicros", "tsType": "number", "nullable": true, "gateway": false, "validation": "cost" }
+    ]
+  },
+  "stats": {
+    "types": {
+      "UsageCurrencyCost": {
+        "fields": [
+          { "name": "currency", "type": "string" },
+          { "name": "costMicros", "type": "number" },
+          { "name": "pricedRequests", "type": "number" }
+        ]
+      },
+      "UsageUserInfo": {
+        "fields": [
+          { "name": "memberId", "type": "number | null" },
+          { "name": "memberNameMasked", "type": "string | null" },
+          { "name": "userUniqueId", "type": "string | null" }
+        ]
+      },
+      "UsageMetrics": {
+        "fields": [
+          { "name": "requests", "type": "number" },
+          { "name": "ok", "type": "number" },
+          { "name": "error", "type": "number" },
+          { "name": "cancelled", "type": "number" },
+          { "name": "promptTokens", "type": "number" },
+          { "name": "cacheCreationTokens", "type": "number" },
+          { "name": "cacheReadTokens", "type": "number" },
+          { "name": "completionTokens", "type": "number" },
+          { "name": "totalTokens", "type": "number" },
+          { "name": "costMicros", "type": "number" },
+          { "name": "costByCurrency", "type": "UsageCurrencyCost[]" },
+          { "name": "pricedRequests", "type": "number" },
+          { "name": "unpricedRequests", "type": "number" },
+          { "name": "avgDurationMs", "type": "number | null" },
+          { "name": "avgTtftMs", "type": "number | null" },
+          { "name": "maxDurationMs", "type": "number | null" },
+          { "name": "lastTs", "type": "number | null" }
+        ]
+      },
+      "UsageTotals": {
+        "extends": ["UsageMetrics"],
+        "fields": [{ "name": "errorRate", "type": "number" }]
+      },
+      "UsageUserRow": {
+        "extends": ["UsageMetrics", "UsageUserInfo"],
+        "fields": [{ "name": "accountId", "type": "string | null" }]
+      },
+      "UsageTargetRow": {
+        "extends": ["UsageMetrics"],
+        "fields": [
+          { "name": "targetId", "type": "number | null" },
+          { "name": "providerName", "type": "string | null" },
+          { "name": "upstreamModel", "type": "string | null" },
+          { "name": "effort", "type": "string | null" },
+          { "name": "modelAlias", "type": "string | null" }
+        ]
+      },
+      "UsageUserTargetRow": {
+        "extends": ["UsageMetrics", "UsageUserInfo"],
+        "fields": [
+          { "name": "accountId", "type": "string | null" },
+          { "name": "targetId", "type": "number | null" },
+          { "name": "providerName", "type": "string | null" },
+          { "name": "upstreamModel", "type": "string | null" },
+          { "name": "effort", "type": "string | null" },
+          { "name": "modelAlias", "type": "string | null" }
+        ]
+      },
+      "UsageProviderRow": {
+        "extends": ["UsageMetrics"],
+        "fields": [
+          { "name": "providerName", "type": "string | null" },
+          { "name": "upstreamModel", "type": "string | null" }
+        ]
+      },
+      "UsagePricePeriodRow": {
+        "extends": ["UsageMetrics"],
+        "fields": [{ "name": "pricePeriod", "type": "string | null" }]
+      },
+      "UsageSeriesPoint": {
+        "fields": [
+          { "name": "bucketStart", "type": "number" },
+          { "name": "requests", "type": "number" },
+          { "name": "ok", "type": "number" },
+          { "name": "error", "type": "number" },
+          { "name": "cancelled", "type": "number" },
+          { "name": "promptTokens", "type": "number" },
+          { "name": "cacheCreationTokens", "type": "number" },
+          { "name": "cacheReadTokens", "type": "number" },
+          { "name": "completionTokens", "type": "number" },
+          { "name": "totalTokens", "type": "number" },
+          { "name": "costMicros", "type": "number" }
+        ]
+      },
+      "UsageUserFacet": {
+        "extends": ["UsageUserInfo"],
+        "fields": [{ "name": "accountId", "type": "string" }]
+      },
+      "UsageTargetFacet": {
+        "fields": [
+          { "name": "targetId", "type": "number" },
+          { "name": "providerName", "type": "string | null" },
+          { "name": "upstreamModel", "type": "string | null" },
+          { "name": "effort", "type": "string | null" }
+        ]
+      },
+      "UsageFacets": {
+        "fields": [
+          { "name": "users", "type": "UsageUserFacet[]" },
+          { "name": "targets", "type": "UsageTargetFacet[]" },
+          { "name": "providers", "type": "string[]" },
+          { "name": "statuses", "type": "string[]" },
+          { "name": "pricePeriods", "type": "string[]" }
+        ]
+      },
+      "UsageView": {
+        "fields": [
+          { "name": "id", "type": "number" },
+          { "name": "eventId", "type": "string" },
+          { "name": "ts", "type": "number" },
+          { "name": "minuteTs", "type": "number" },
+          { "name": "accountId", "type": "string | null" },
+          { "name": "modelAlias", "type": "string | null" },
+          { "name": "providerName", "type": "string | null" },
+          { "name": "upstreamModel", "type": "string | null" },
+          { "name": "targetId", "type": "number | null" },
+          { "name": "routingBucket", "type": "number | null" },
+          { "name": "status", "type": "string" },
+          { "name": "httpStatus", "type": "number | null" },
+          { "name": "promptTokens", "type": "number | null" },
+          { "name": "cacheCreationTokens", "type": "number | null" },
+          { "name": "cacheReadTokens", "type": "number | null" },
+          { "name": "completionTokens", "type": "number | null" },
+          { "name": "totalTokens", "type": "number | null" },
+          { "name": "inputPricePerM", "type": "number | null" },
+          { "name": "outputPricePerM", "type": "number | null" },
+          { "name": "cacheCreationPricePerM", "type": "number | null" },
+          { "name": "cacheReadPricePerM", "type": "number | null" },
+          { "name": "pricePeriod", "type": "string | null" },
+          { "name": "currency", "type": "string | null" },
+          { "name": "priceVersion", "type": "string | null" },
+          { "name": "costMicros", "type": "number | null" },
+          { "name": "durationMs", "type": "number | null" },
+          { "name": "ttftMs", "type": "number | null" },
+          { "name": "error", "type": "string | null" },
+          { "name": "endpoint", "type": "string | null" },
+          { "name": "stream", "type": "boolean | null" },
+          { "name": "createdAt", "type": "number" }
+        ]
+      },
+      "UsageRecord": {
+        "extends": ["UsageView"],
+        "fields": [{ "name": "effort", "type": "string | null" }]
+      },
+      "UsageStats": {
+        "fields": [
+          { "name": "range", "type": "{ from: number | null; to: number | null; bucket: UsageBucket; tzOffset: number }" },
+          { "name": "totals", "type": "UsageTotals" },
+          { "name": "series", "type": "UsageSeriesPoint[]" },
+          { "name": "byUser", "type": "UsageUserRow[]" },
+          { "name": "byTarget", "type": "UsageTargetRow[]" },
+          { "name": "byUserTarget", "type": "UsageUserTargetRow[]" },
+          { "name": "byProvider", "type": "UsageProviderRow[]" },
+          { "name": "byPricePeriod", "type": "UsagePricePeriodRow[]" },
+          { "name": "recent", "type": "UsageRecord[]" },
+          { "name": "facets", "type": "UsageFacets" }
+        ]
+      },
+      "UsageStatsQuery": {
+        "fields": [
+          { "name": "from", "type": "number", "optional": true },
+          { "name": "to", "type": "number", "optional": true },
+          { "name": "accountId", "type": "string", "optional": true },
+          { "name": "targetId", "type": "number", "optional": true },
+          { "name": "providerName", "type": "string", "optional": true },
+          { "name": "status", "type": "string", "optional": true },
+          { "name": "pricePeriod", "type": "PricePeriod", "optional": true },
+          { "name": "bucket", "type": "UsageBucket | \"auto\"", "optional": true },
+          { "name": "tzOffset", "type": "number", "optional": true },
+          { "name": "recent", "type": "number", "optional": true }
+        ]
+      }
+    }
+  }
+}

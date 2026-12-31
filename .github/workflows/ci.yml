@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            web/package-lock.json
+            usage-worker/package-lock.json
+      - uses: dtolnay/rust-toolchain@1.85.0
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: gateway
+      - name: Install root dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Install component dependencies
+        run: npm run install:all
+      - name: Verify configuration and environment
+        run: npm run verify -- doctor
+      - name: Run PFK verification
+        run: npm run verify -- run --feature stack
+      - name: Upload verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pfk-evidence
+          path: .task/evidence/**
+          if-no-files-found: ignore
