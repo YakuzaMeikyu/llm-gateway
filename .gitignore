@@ -1,0 +1,16 @@
+node_modules/
+dist/
+target/
+.task/
+*.log
+.DS_Store
+.env
+state-machine-evidence/acceptance/**/*.png
+state-machine-evidence/acceptance/**/*.svg
+state-machine-evidence/acceptance/**/index.html
+state-machine-evidence/acceptance/index.html
+docs/evidence/**/*.png
+docs/evidence/**/*.jpg
+docs/evidence/**/*.jpeg
+docs/evidence/**/*.webp
+docs/evidence/**/*.gif
